@@ -82,7 +82,7 @@
     if (!['http:', 'https:'].includes(destination.protocol)) return;
     const sourceTab = tabs.find(t => t.frame.contentWindow === event.source);
     if (!sourceTab) return;
-    const isYouTube = /(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$/.test(destination.hostname);
+    const isYouTube = /(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(destination.hostname);
     if (isYouTube) {
       const embedUrl = getYouTubeEmbed(destination);
       if (embedUrl) {
@@ -101,7 +101,7 @@
     let videoId = '';
     if (url.hostname === 'youtu.be') videoId = url.pathname.split('/').filter(Boolean)[0] || '';
     else if (url.pathname === '/watch') videoId = url.searchParams.get('v') || '';
-    else if (/^\\/shorts\\//.test(url.pathname)) videoId = url.pathname.split('/')[2] || '';
+    else if (/^\/shorts\//.test(url.pathname)) videoId = url.pathname.split('/')[2] || '';
     if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) return '';
     return 'https://www.youtube-nocookie.com/embed/' + videoId;
   }
