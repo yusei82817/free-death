@@ -24,7 +24,8 @@
   function sync(){
     if(!active)return;
     const path=getPath(active);
-    address.value=routeMap[path]!==undefined?routeMap[path]:'https://shop.freedeath.jp/'+path;
+    const isAbsolute = /^https?:\\/\\//i.test(String(path));
+    address.value = isAbsolute ? path : (routeMap[path]!==undefined ? routeMap[path] : 'https://shop.freedeath.jp/'+path);
     const docTitle=(()=>{try{return active.frame.contentDocument.title;}catch(_){return 'FREE DEATH';}})();
     active.el.querySelector('.tab-title').textContent=docTitle||'新しいタブ';
     active.el.querySelector('.tab-favicon').textContent=path==='newtab.html'?'G':'FD';
