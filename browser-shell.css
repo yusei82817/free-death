@@ -10,3 +10,5 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
 .tab-close:hover{background:#e4e1ec;border-radius:50%}
 .new-tab{flex:none}
 @media(max-width:700px){.browser-shell-page .fake-browser{flex-basis:108px}.extra-page-frame{top:108px;height:calc(100% - 108px)}}
+
+.fd-engine-status{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:99999;background:rgba(100,100,100,.12);pointer-events:none;font:11px Arial,sans-serif}.fd-status-dot,.fd-status-text{display:none}.fd-status-progress{display:block;height:100%;width:100%;background:#4285f4;transform:scaleX(0);transform-origin:left;transition:transform .2s}.fd-engine-status[data-state=error] .fd-status-progress{background:#d93025}.fd-engine-status[data-state=warning] .fd-status-progress{background:#f9ab00}.browser-icon:disabled{opacity:.35;cursor:default}.browser-address input:focus{outline:2px solid #8ab4f8;outline-offset:1px}
