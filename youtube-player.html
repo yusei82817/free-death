@@ -17,7 +17,7 @@
   const embed = params.get('embed');
   const original = params.get('original') || 'https://www.youtube.com/';
   const content = document.getElementById('content');
-  if (embed && /^https:\/\/www\\.youtube-nocookie\\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(embed)) {
+  if (embed && /^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(embed)) {
     const frame = document.createElement('iframe');
     frame.src = embed;
     frame.title = 'YouTube video player';
